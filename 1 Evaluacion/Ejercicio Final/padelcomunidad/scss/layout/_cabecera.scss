@@ -1,14 +1,11 @@
-// Aqui ponemos los estilos relacionados a la cabecera (header);
-
-@use "../abstracts" as *; // usa el indice de la carpeta abstracts ya que es la raiz de todo.
+@use "../abstracts" as *;
 
 @layer layout {
   .salto {
     position: absolute;
     transform: translateY(-200%);
+    z-index: 20;
   }
-
-  // con VAR(variable que guarda formato de color) asignamos el color.
 
   .salto:focus {
     transform: translateY(0);
@@ -17,16 +14,20 @@
 
   .cabecera {
     background-color: var(--color-superficie);
-    border-bottom: 1px solid var(--color-borde);
-    height: 80px;
+    border-block-end: 1px solid var(--color-borde);
   }
 
   .cabecera__interior {
-    display: flex;// Le hacemos un flex para que los Items sean mas dinamicos y sea todo mas accesible.
-    flex-direction: row;
-    justify-content: space-between;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    height: 80px;
+    justify-content: space-between;
+    gap: var(--espacio-s);
+    padding-block: var(--espacio-s);
+
+    @include desde(md) {
+      flex-direction: row;
+    }
   }
 
   .cabecera__marca {
@@ -34,22 +35,61 @@
     text-decoration: none;
     font-weight: bold;
     color: var(--color-texto);
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+
+  .menu {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline: 0;
+    z-index: 10;
+    min-block-size: var(--altura-menu);
+    padding-block: var(--espacio-2xs);
+    background-color: var(--color-superficie);
+    border-block-start: 1px solid var(--color-borde);
+
+    @include desde(md) {
+      position: static;
+      border-block-start: 0;
+      min-block-size: auto;
+      padding-block: 0;
+      flex-shrink: 0;
+    }
   }
 
   .menu__lista {
-    display: flex; // hacemos el flex
-    flex-wrap: wrap; // hacemos el espacio igualado entre items
-    list-style: none; // quitamos el estilo de las listas
-    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    list-style: none;
     margin: 0;
-    gap: var(--espacio-xs);
+    padding: 0;
+
+    @include desde(md) {
+      display: flex;
+      gap: var(--espacio-s);
+    }
+  }
+
+  .menu__lista li {
+    margin: 0;
+    min-inline-size: 0;
   }
 
   .menu__enlace {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: center;
+    min-block-size: 2.75rem;
+    inline-size: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-size: var(--paso-menos-1);
+    overflow-wrap: anywhere;
 
-    @include objetivo-tactil; // FUNCION INTERNA DE CSS sobre tamaño del ITEM
+    @include desde(md) {
+      font-size: var(--paso-0);
+    }
   }
 
   .menu__enlace[aria-current="page"] {

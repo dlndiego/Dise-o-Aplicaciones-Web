@@ -1,13 +1,17 @@
 @use "../abstracts" as *;
 
-// Estilos para la estructura principal de la página (BODY) y para el contenedor principal de la misma (MAIN). Se definen las filas de la cuadrícula y se establece la altura mínima de la página para que ocupe toda la altura del viewport.
-
 @layer layout {
   .pagina {
-    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs) + 1px);
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
+    padding-block-end: var(--altura-menu);
+
+    @include desde(md) {
+      padding-block-end: 0;
+    }
   }
 }
