@@ -194,6 +194,7 @@
     border-radius: var(--borde-radio, 0.375rem);
     padding: var(--espacio-m, 1rem);
     margin-block-end: var(--espacio-m, 1rem);
+    min-inline-size: 0;
   }
   legend {
     padding-inline: 0.5rem;
@@ -215,12 +216,16 @@
     color: var(--color-texto-principal);
     padding-inline: 0.75rem;
     width: 100%;
+    max-inline-size: 100%;
+    min-inline-size: 0;
   }
-  .envioIncidencia {
+  .envio-incidencia {
     background-color: var(--color-borde-control);
   }
   .normas {
-    flex-direction: column;
+    display: flex;
+    gap: var(--espacio-s);
+    margin-block-end: var(--espacio-m);
   }
 }
 @layer layout {
@@ -360,6 +365,7 @@
   }
   .pie__datos {
     font-style: normal;
+    overflow-wrap: anywhere;
   }
   .pie__enlaces {
     display: flex;
@@ -389,6 +395,53 @@
   @media (min-width: 48em) {
     .pagina {
       padding-block-end: 0;
+    }
+  }
+}
+@layer layout {
+  .desplazable {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+@layer layout {
+  .reserva {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-m);
+    align-content: start;
+  }
+  @media (min-width: 64em) {
+    .reserva {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+    }
+  }
+  .reserva__titulo {
+    grid-column: 1/-1;
+  }
+  .reserva__resumen {
+    padding: var(--espacio-m);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+    background-color: var(--color-superficie);
+  }
+  @media (min-width: 64em) {
+    .reserva__resumen {
+      grid-column: 2;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+  .reserva__formulario {
+    min-inline-size: 0;
+  }
+  @media (min-width: 64em) {
+    .reserva__formulario {
+      grid-column: 1;
+      grid-row: 2;
     }
   }
 }
