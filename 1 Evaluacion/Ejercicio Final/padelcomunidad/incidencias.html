@@ -56,27 +56,30 @@
             </label>
 
             <br><br>
-
+            <!-- te faltaba el id al input-->
             <label for="pista">Pista Afectada:</label>
-            <input type="text" required>
+            <input type="text" id="pista" required>
 
             <br><br>
-
+            <!-- el id delinput estaba mal habías puesto id="date"-->
             <label for="fecha">Fecha</label>
-            <input type="date" name="fecha" id="date" required>
+            <input type="date" name="fecha" id="fecha" required>
 
             <br><br>
 
+            <!-- el id deltextarea estaba mal habías puesto id="textoError"-->
             <label for="Descripcion">Descripcion:</label>
-            <textarea name="DescripcionDelError" id="textoError"></textarea>
+            <textarea name="DescripcionDelError" id="Descripcion"></textarea>
 
             <br><br>
+            <!-- Tienes que poner un nombre acorde al input, por ejemplo en este caso en vez de normas sería urgencias-->
 
             <div class="urgencia">
               <label class="cont">
                 <input type="radio" name="normas" >
                 <span class="baja">
                   Baja
+                </span>
               </label>
               <label class="cont">
                 <input type="radio" name="normas" >
@@ -93,8 +96,8 @@
             </div>
 
             <br><br>
-
-            <label for="Correo">Correo</label>
+            <!-- correo lo has escrito en mayúsculas y el id en minúsculas -->
+            <label for="correo">Correo</label>
             <input type="email" name="correo" id="correo" >
 
             <br><br>
@@ -116,6 +119,7 @@
         </div>
 
       </section>
+      </article>
   </main>
 
   <footer class="pie">

@@ -498,6 +498,7 @@
     border-radius: var(--radio-tarjeta);
   }
 }
+/* No has seguido la nomenclatura BEM por ejemplo: .urgencia__baja */
 @layer components {
   .urgencia {
     display: flex;

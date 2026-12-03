@@ -1,15 +1,17 @@
 @use "../abstracts" as *;
 
+/* No has seguido la nomenclatura BEM por ejemplo: .urgencia__baja */
+
 @layer components {
   .urgencia {
     display: flex;
     flex-direction: row;
   }
 
-  .cont { 
-      display: flex;
-      flex-direction: row;
-      margin-left: 10px;
+  .cont {
+    display: flex;
+    flex-direction: row;
+    margin-left: 10px;
   }
 
   .baja {
