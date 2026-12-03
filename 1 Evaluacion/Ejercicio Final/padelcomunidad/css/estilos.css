@@ -331,6 +331,14 @@
     background-color: var(--color-superficie);
   }
 }
+@layer layout {
+  .pagina {
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+  }
+}
 @layer components {
   .boton {
     min-block-size: 2.75rem;
