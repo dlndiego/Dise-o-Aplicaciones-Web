@@ -27,7 +27,7 @@ Simplemente hemos dejado fijo el grado de color y he ido tocando la saturacion e
 
 #### `Respuesta: `
 
-Lo dejamos en el 16 y 18 px ya que es la nativa de un movil y un pc en `(TOKENS.SCSS)'. 
+Lo dejamos en el 16 y 18 px ya que es la nativa de un movil y un pc en `(TOKENS.SCSS)'.
 *MOVIL*
 1 rem = 16 px, por lo que la base de 1 rem es 16 px. La razón de línea la dejamos en 1.5 ya que es la recomendada para lectura en pantalla y el max-inline-size lo dejamos en 75 ch ya que es la recomendada para lectura en pantalla.
 *PC*
@@ -61,4 +61,63 @@ Lo dejamos en el 16 y 18 px ya que es la nativa de un movil y un pc en `(TOKENS.
 | Peso del CSS final | | | |
 | Control de la cascada | | | |
 
+---
+
 **Decisión y motivo:**
+## Decisiones por dispositivo
+
+### Navegación adaptable
+
+En el portal DOMOTIK se ha situado el menú principal en la parte inferior de la pantalla en dispositivos móviles para facilitar el acceso con el pulgar a sus cuatro secciones principales: Turnos, Mis turnos, Normas e Incidencias.
+
+Desde el breakpoint md, el menú vuelve a la cabecera, aprovechando el mayor espacio horizontal disponible.
+
+Se utiliza un único elemento `nav` por página, cuya posición cambia mediante CSS. Esto facilita el mantenimiento y evita duplicar los enlaces de navegación.
+
+Se ha eliminado la altura fija de la cabecera para permitir que el nombre completo de la comunidad se adapte al espacio disponible sin provocar desbordamientos.
+
+El orden del foco mediante teclado sigue siendo el orden del HTML. En móvil, el foco pasa desde la marca de la cabecera al menú inferior y después al contenido. Aunque se produce un salto visual, se conserva un orden lógico. El indicador de foco debe permanecer visible para evitar problemas de orientación.
+
+### Confirmar reserva
+
+En móvil, el resumen del turno aparece encima del formulario para que el usuario pueda comprobar la fecha, la pista y el horario antes de introducir los datos de su reserva.
+
+Desde lg, se utiliza una rejilla de dos columnas. El formulario ocupa la columna izquierda y el resumen la derecha.
+
+El resumen utiliza `position: sticky` para mantenerse visible mientras el usuario completa el formulario.
+
+La reorganización se realiza mediante CSS Grid sin modificar el orden semántico del HTML.
+
+### Rejilla de turnos
+
+Las tarjetas de turnos se distribuyen mediante CSS Grid utilizando `repeat(auto-fill, minmax(min(100%, 14rem), 1fr))`.
+
+Esta técnica permite adaptar automáticamente el número de columnas al espacio disponible sin utilizar breakpoints.
+
+La función `min()` evita que el ancho mínimo de una tarjeta supere el ancho disponible del contenedor cuando la pantalla es estrecha o el usuario aumenta el tamaño del texto.
+
+### Páginas de lectura
+
+En móvil, las páginas de Normas, Aviso legal y Privacidad muestran el índice encima del contenido.
+
+Desde lg, el índice pasa a una columna lateral izquierda y permanece visible durante el desplazamiento mediante `position: sticky`.
+
+Desde xl, la columna del índice aumenta de 14rem a 18rem para aprovechar el espacio disponible.
+
+### Alternativa descartada
+
+Se ha descartado mantener el menú superior en dispositivos móviles.
+
+El nombre completo de la Comunidad de Propietarios Conjunto Residencial la Alameda es largo y debe compartir espacio con cuatro enlaces de navegación. En pantallas estrechas, esta distribución puede provocar que los enlaces se compriman o se superpongan.
+
+La barra inferior permite separar la marca de la navegación, mejora el acceso con el pulgar y mantiene visibles los cuatro enlaces principales.
+
+Además, al reutilizar el mismo elemento `nav`, se evita duplicar código y se facilita el mantenimiento del portal.
+
+### Tipografía fluida
+
+Se ha aplicado la función `clamp()` al título de Confirmar reserva para adaptar progresivamente su tamaño a la anchura de la pantalla.
+
+Se establece un tamaño mínimo de 1.75rem, un valor flexible de 1.25rem + 2vw y un máximo de 2.75rem.
+
+Esta técnica permite adaptar la jerarquía visual sin introducir nuevos breakpoints y mantiene una coherencia con la escala tipográfica fluida que ya utiliza el proyecto.
