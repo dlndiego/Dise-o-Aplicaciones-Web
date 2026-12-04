@@ -56,3 +56,29 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Mediciones de `<main>`
+
+| Página | Viewport | Porcentaje | Captura |
+|---|---|---|---|
+| Turnos | 390 × 844 | ___ % | [Ver](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | ___ % | [Ver](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | ___ % | [Ver](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | ___ % | [Ver](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | ___ % | [Ver](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | ___ % | [Ver](docs/medidas/reserva-1440.png) |
+
+### Nota crítica sobre la barra inferior
+
+La medición original de main no tiene en cuenta
+la superposición del menú inferior fijo.
+
+Al descontar la superficie cubierta por el menú
+a 390 × 844, obtenemos:
+
+- Turnos: 100 % original y 77 % realmente visible.
+- Confirmar reserva: 100 % original y 77 % realmente visible.
+
+Esto demuestra que la superficie calculada por
+el script original puede ser superior a la
+superficie que realmente ve el usuario.
