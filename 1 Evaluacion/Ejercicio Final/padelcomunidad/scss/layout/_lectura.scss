@@ -1,0 +1,48 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-m);
+    align-content: start;
+
+    @include desde(lg) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+
+    @include desde(xl) {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+  }
+
+  .lectura__titulo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lectura__indice {
+    padding: var(--espacio-s);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+
+    @include desde(lg) {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+
+  .lectura__cuerpo {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+
+    @include desde(lg) {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}

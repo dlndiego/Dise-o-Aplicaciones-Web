@@ -445,6 +445,63 @@
     }
   }
 }
+@layer layout {
+  .turnos {
+    min-inline-size: 0;
+  }
+  .turnos__lista {
+    display: grid;
+    gap: var(--espacio-s);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+}
+@layer layout {
+  .lectura {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espacio-m);
+    align-content: start;
+  }
+  @media (min-width: 64em) {
+    .lectura {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 90em) {
+    .lectura {
+      grid-template-columns: 18rem minmax(0, 1fr);
+    }
+  }
+  .lectura__titulo {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .lectura__indice {
+    padding: var(--espacio-s);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-tarjeta);
+  }
+  @media (min-width: 64em) {
+    .lectura__indice {
+      grid-column: 1;
+      grid-row: 2;
+      position: sticky;
+      inset-block-start: var(--espacio-s);
+      align-self: start;
+    }
+  }
+  .lectura__cuerpo {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 64em) {
+    .lectura__cuerpo {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+}
 @layer components {
   .boton {
     min-block-size: 2.75rem;

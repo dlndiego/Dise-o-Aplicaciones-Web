@@ -1,0 +1,16 @@
+@layer layout {
+  .turnos {
+    min-inline-size: 0;
+  }
+
+  .turnos__lista {
+    display: grid;
+    gap: var(--espacio-s);
+
+    // min() evita que el ancho mínimo de 14rem
+    // sea superior al espacio disponible.
+    // Si el usuario aumenta el texto al 200 %,
+    // usar solo 14rem podría causar desbordamiento.
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+}
