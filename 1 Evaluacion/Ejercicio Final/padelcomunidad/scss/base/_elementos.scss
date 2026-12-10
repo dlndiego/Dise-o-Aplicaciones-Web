@@ -166,7 +166,25 @@
   }
 
   .envio-incidencia {
-    background-color: var(--color-borde-control);
+    display: inline-flex;
+    gap: var(--espacio-2xs);
+    align-items: center;
+    justify-content: center;
+    padding-block: var(--espacio-xs);
+    padding-inline: var(--espacio-m);
+    border: 2px solid transparent;
+    border-radius: var(--radio-control);
+    background-color: var(--color-aviso);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+
+    &:hover {
+      background-color: var(--color-borrar-boton);
+      color: var(--color-sobre-aviso);
+    }
   }
 
   .normas {

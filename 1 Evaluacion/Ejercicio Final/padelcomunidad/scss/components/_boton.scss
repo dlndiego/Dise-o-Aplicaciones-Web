@@ -64,4 +64,15 @@
   .boton--separado {
     margin-top: var(--espacio-m);
   }
+
+  .boton--peligro {
+    margin-top: var(--espacio-m);
+    width: 100%;
+    background-color: var(--color-aviso);
+
+    &:hover {
+      background-color: var(--color-borrar-boton);
+      color: var(--color-sobre-aviso);
+    }
+  }
 }
