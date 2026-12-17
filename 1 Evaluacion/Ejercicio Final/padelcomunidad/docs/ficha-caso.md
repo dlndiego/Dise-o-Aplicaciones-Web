@@ -15,6 +15,6 @@
 | Duración del turno |90 minutos |
 | Horario de apertura | 08:30 – 22:30 |
 | Tarifa por invitado no residente |1,00 € por jugador|
-| Máximo de invitados por reserva | 2 |
+| Máximo de invitados por reserva | 4 |
 | Tono base del color de acento | 292°|
 | Vivienda del usuario de ejemplo | 3.º B|
