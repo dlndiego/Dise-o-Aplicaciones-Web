@@ -67,54 +67,53 @@
             <input type="date" name="fecha" id="fecha" required>
 
             <br><br>
+            <div class="campo">
+              <!-- el id deltextarea estaba mal habías puesto id="textoError"-->
+              <label for="Descripcion">Descripcion:</label>
+              <textarea name="DescripcionDelError" id="Descripcion"></textarea>
 
-            <!-- el id deltextarea estaba mal habías puesto id="textoError"-->
-            <label for="Descripcion">Descripcion:</label>
-            <textarea name="DescripcionDelError" id="Descripcion"></textarea>
+              <br><br>
+              <!-- Tienes que poner un nombre acorde al input, por ejemplo en este caso en vez de normas sería urgencias-->
 
-            <br><br>
-            <!-- Tienes que poner un nombre acorde al input, por ejemplo en este caso en vez de normas sería urgencias-->
+              <div class="urgencia">
+                <label class="cont">
+                  <input type="radio" name="normas">
+                  <span class="baja">
+                    Baja
+                  </span>
+                </label>
+                <label class="cont">
+                  <input type="radio" name="normas">
+                  <span class="media">
+                    Media
+                  </span>
+                </label>
+                <label class="cont">
+                  <input type="radio" name="normas">
+                  <span class="alta">
+                    Alta
+                  </span>
+                </label>
+              </div>
 
-            <div class="urgencia">
-              <label class="cont">
-                <input type="radio" name="normas" >
-                <span class="baja">
-                  Baja
-                </span>
-              </label>
-              <label class="cont">
-                <input type="radio" name="normas" >
-                <span class="media">
-                  Media
-                </span>
-              </label>
-              <label class="cont">
-                <input type="radio" name="normas" >
-                <span class="alta">
-                  Alta
-                </span>
-              </label>
+              <br><br>
+              <!-- correo lo has escrito en mayúsculas y el id en minúsculas -->
+              <label for="correo">Correo</label>
+              <input type="email" name="correo" id="correo">
+
+              <br><br>
+
+              <div class="normas">
+                <label class="normas__label">
+                  <input type="checkbox" name="normas" required>
+                  <span>
+                    He leído y acepto las
+                    <a href="normas.html">normas de uso</a>.
+                  </span>
+                </label>
+              </div>
+              <br><br>
             </div>
-
-            <br><br>
-            <!-- correo lo has escrito en mayúsculas y el id en minúsculas -->
-            <label for="correo">Correo</label>
-            <input type="email" name="correo" id="correo" >
-
-            <br><br>
-
-            <div class="normas">
-              <label class="normas__label">
-                <input type="checkbox" name="normas" required>
-                <span>
-                  He leído y acepto las
-                  <a href="normas.html">normas de uso</a>.
-                </span>
-              </label>
-            </div>
-
-            <br><br>
-
             <input type="submit" class="envio-incidencia" name="envioIncidencia" id="enviar" value="Enviar Incidencia">
             <button class="boton boton--peligro" type="reset">Borrar</button>
           </form>
@@ -123,7 +122,7 @@
 
 
       </section>
-      </article>
+    </article>
   </main>
 
   <footer class="pie">

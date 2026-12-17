@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-acento);
+    outline-offset: 2px;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  :user-invalid {
+    border-color: var(--color-error);
+  }
+}
