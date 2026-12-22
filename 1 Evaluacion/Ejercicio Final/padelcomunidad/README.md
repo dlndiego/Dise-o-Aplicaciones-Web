@@ -138,3 +138,34 @@ Si se coloca el bucle `@for` antes de la regla que oculta los importes, el impor
 Como ambas reglas tienen la misma especificidad y pertenecen a la misma capa, gana la última regla escrita.
 
 La solución consiste en colocar el bucle `@for` después de la regla que oculta todos los importes.
+
+#### Conflicto n.º 3: impresión frente al tema oscuro
+
+Selectores enfrentados:
+- :where(:root:has([name="tema"][value="oscuro"]:checked))
+- :root
+Especificidad:
+- El primer selector tiene una especificidad de (0,0,0), porque todo su contenido está dentro de :where().
+- El segundo selector tiene una especificidad de (0,1,0), porque :root es una pseudoclase.
+Capas:
+- El primer selector pertenece a la capa tokens.
+- El segundo selector pertenece a la capa impresion.
+Resolución del conflicto:
+
+Cuando se imprime el justificante con el tema oscuro seleccionado, gana la regla de la capa impresion, porque está declarada después de tokens en _capas.scss.
+
+La prioridad de las capas se evalúa antes que la especificidad. Por tanto, el justificante se imprime en negro sobre blanco aunque el usuario tenga seleccionado el tema oscuro.
+
+Además, mediante un bucle @each se redefinen los tokens de color utilizando el mapa $impresion, sin necesidad de duplicar los estilos de los componentes.
+
+## Estilos en línea
+
+El único estilo en línea permitido en las páginas del proyecto es `style="--ocupacion: 75%"`, utilizado en el componente de ocupación de Mis turnos.
+
+Esta propiedad personalizada permite pasar un dato que cambia en cada reserva desde el HTML hasta la hoja de estilos.
+
+El diseño de la barra, sus colores, su altura y sus bordes se definen en `_ocupacion.scss`, utilizando los tokens del proyecto.
+
+Si utilizáramos directamente `style="width: 75%; background: ...;"`, estaríamos mezclando el contenido con la presentación, dificultando el mantenimiento, la reutilización del componente y la adaptación a los temas claro y oscuro.
+
+Además, el componente utiliza `var(--ocupacion, 0%)` para mostrar una barra vacía cuando no se proporciona el porcentaje, manteniendo visible el texto de ocupación.

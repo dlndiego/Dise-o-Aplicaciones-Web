@@ -129,3 +129,33 @@ Al cambiar de página, el tema seleccionado no se conserva porque el proyecto ut
 Esto afecta a la heurística de consistencia y estándares de Nielsen, ya que el usuario espera que su preferencia visual se mantenga durante la navegación por el portal.
 
 Sistema es la opción predeterminada más adecuada porque respeta las preferencias del dispositivo del usuario sin obligarle a seleccionar manualmente un tema en cada página.
+
+## Hojas alternativas
+
+### Temas claro y oscuro
+
+El tema utiliza tokens semánticos de color para adaptar la interfaz a las preferencias del usuario.
+
+Los componentes utilizan propiedades personalizadas como `--color-fondo`, `--color-texto` y `--color-acento`, en lugar de colores escritos directamente.
+
+De esta manera, no es necesario duplicar los estilos de cada componente para los diferentes temas. Se facilita el mantenimiento y se mantiene la coherencia visual de todo el portal.
+
+### Persistencia del tema
+
+Al cambiar de página, el tema seleccionado vuelve a Sistema, ya que el proyecto utiliza únicamente HTML y CSS, sin JavaScript ni almacenamiento de preferencias.
+
+Esto afecta a la heurística de consistencia y estándares de Nielsen, porque el usuario espera que su elección se mantenga durante la navegación.
+
+Sistema es la opción predeterminada más adecuada porque respeta las preferencias del dispositivo del usuario.
+
+### Hoja de impresión
+
+Se ha creado una hoja alternativa mediante `@media print` dentro de la capa `impresion`.
+
+Para imprimir el justificante se eliminan el menú, el selector de tema, los botones, el enlace de salto y los enlaces del pie de página, porque no tienen utilidad interactiva en papel.
+
+También se eliminan los fondos de color para ahorrar tinta y se fuerza el tema claro mediante el mapa `$impresion`.
+
+Los enlaces visibles muestran su dirección mediante `attr(href)` y se evita dividir los bloques de información entre diferentes páginas mediante `break-inside: avoid`.
+
+El objetivo es obtener un justificante legible, en negro sobre blanco y en una única hoja A4, independientemente del tema seleccionado en pantalla.
