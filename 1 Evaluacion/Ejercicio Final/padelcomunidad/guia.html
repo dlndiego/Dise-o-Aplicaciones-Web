@@ -153,23 +153,28 @@
       <div class="invitados">
 
         <label class="invitados__opcion">
-          <input type="radio" name="invitados" value="0" checked>
-          0
+          <input type="radio" name="invitados" id="invitados-0" value="0" checked>
+          Ninguno
         </label>
 
         <label class="invitados__opcion">
-          <input type="radio" name="invitados" value="1">
+          <input type="radio" name="invitados" id="invitados-1" value="1">
           1
         </label>
 
         <label class="invitados__opcion">
-          <input type="radio" name="invitados" value="2">
+          <input type="radio" name="invitados" id="invitados-2" value="2">
           2
         </label>
 
         <label class="invitados__opcion">
-          <input type="radio" name="invitados" value="3">
+          <input type="radio" name="invitados" id="invitados-3" value="3">
           3
+        </label>
+
+        <label class="invitados__opcion">
+          <input type="radio" name="invitados" id="invitados-4" value="4">
+          4
         </label>
 
       </div>
@@ -181,13 +186,18 @@
 
       <h2 id="titulo-aviso">Aviso de pago</h2>
 
-      <p>El precio es de 3 € por invitado.</p>
+      <p>El precio es de 1,00 € por invitado.</p>
+
+      <p class="aviso__importe">
+        Importe:
+        <output class="aviso__total">2,00 €</output>
+      </p>
 
       <p>Realiza el pago por Bizum antes de jugar.</p>
 
       <p>Teléfono: 600 000 000</p>
 
-      <p>Concepto: <code>PADEL 2B 1911</code></p>
+      <p>Concepto: <code>PADEL 3B 1911</code></p>
 
     </section>
     <section class="aviso" aria-labelledby="titulo-aviso">

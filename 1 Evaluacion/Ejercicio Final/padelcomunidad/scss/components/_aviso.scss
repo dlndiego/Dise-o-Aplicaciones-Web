@@ -1,8 +1,10 @@
+
 @use "../abstracts" as *;
 
-// Los componentes de el tema, es decir, el recuadro de aviso
+// Recuadro de aviso
 @layer components {
   .aviso {
+    display: grid;
     padding: var(--espacio-m);
     background-color: var(--color-aviso-tenue);
     color: var(--color-aviso);
@@ -10,3 +12,30 @@
     border-radius: var(--radio-tarjeta);
   }
 }
+
+// Máximo de invitados de mi ficha de caso
+$invitados-max: 4;
+
+@layer components {
+
+  // Sin invitados, se oculta el aviso de pago.
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  // Ocultamos todos los importes del formulario.
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // El @for genera cuatro selectores en css/estilos.css,
+  // uno por cada número de invitados del 1 al 4.
+  // Si el máximo fuera 2, cambiaría $invitados-max a 2
+  // y adaptaría los radios y outputs del HTML.
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
+  }
+}
+
