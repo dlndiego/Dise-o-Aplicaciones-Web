@@ -82,3 +82,59 @@ a 390 × 844, obtenemos:
 Esto demuestra que la superficie calculada por
 el script original puede ser superior a la
 superficie que realmente ve el usuario.
+
+## Conflictos de cascada
+
+### Conflicto n.º 1: Fase 3
+
+### Conflicto n.º 2: Módulo condicional de invitados
+
+#### Cálculo de la especificidad
+
+Selector sin `:where()`:
+
+`.reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso`
+
+- `.reserva__formulario`: (0,1,0).
+- `[name="invitados"]`: (0,1,0).
+- `[value="0"]`: (0,1,0).
+- `:checked`: (0,1,0).
+- `.aviso`: (0,1,0).
+
+Especificidad total: **(0,5,0)**.
+
+Selector con `:where()`:
+
+`.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso`
+
+- `.reserva__formulario`: (0,1,0).
+- `:has(:where(...))`: (0,0,0).
+- `.aviso`: (0,1,0).
+
+Especificidad total: **(0,2,0)**.
+
+Stylelint rechazaría el primer selector porque supera la especificidad máxima permitida de (0,2,0). El segundo selector cumple el límite porque `:where()` tiene especificidad cero.
+
+#### Conflicto entre capas
+
+| Selector | Especificidad | Capa | Declaración |
+|---|---|---|---|
+| `.aviso` | (0,1,0) | components | `display: grid` |
+| `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso` | (0,2,0) | layout | `display: none` |
+
+Al mover la regla condicional a la capa layout, el aviso sigue visible aunque no haya invitados. Esto ocurre porque la capa components tiene mayor prioridad que layout, independientemente de la especificidad de los selectores.
+
+La solución consiste en mantener ambas reglas dentro de la capa components, donde gana el selector condicional por tener mayor especificidad.
+
+#### Conflicto por orden de aparición
+
+| Selector | Especificidad | Capa |
+|---|---|---|
+| `.reserva__formulario .aviso__total` | (0,2,0) | components |
+| `.reserva__formulario:has(:where([name="invitados"][value="2"]:checked)) .aviso__total--2` | (0,2,0) | components |
+
+Si se coloca el bucle `@for` antes de la regla que oculta los importes, el importe seleccionado no aparece.
+
+Como ambas reglas tienen la misma especificidad y pertenecen a la misma capa, gana la última regla escrita.
+
+La solución consiste en colocar el bucle `@for` después de la regla que oculta todos los importes.
