@@ -99,7 +99,9 @@ $pares-contraste: (
   ("borde-control", "superficie", 3),
   ("foco", "fondo", 3),
   ("error", "error-tenue", 4.5),
-  ("aviso", "aviso-tenue", 4.5) // <-- Par de contraste nuevo que pide el enunciado
+  ("aviso", "aviso-tenue", 4.5), // <-- Par de contraste nuevo que pide el enunciado
+  ("error", "fondo", 4.5),
+  ("error", "superficie", 4.5)
 );
 
 // -------------------------------------------------------------
