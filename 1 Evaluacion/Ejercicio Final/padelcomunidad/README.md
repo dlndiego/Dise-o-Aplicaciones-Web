@@ -61,12 +61,12 @@ Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
 
 | Página | Viewport | Porcentaje | Captura |
 |---|---|---|---|
-| Turnos | 390 × 844 | ___ % | [Ver](docs/medidas/index-390.png) |
-| Turnos | 768 × 1024 | ___ % | [Ver](docs/medidas/index-768.png) |
-| Turnos | 1440 × 900 | ___ % | [Ver](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | ___ % | [Ver](docs/medidas/reserva-390.png) |
-| Confirmar reserva | 768 × 1024 | ___ % | [Ver](docs/medidas/reserva-768.png) |
-| Confirmar reserva | 1440 × 900 | ___ % | [Ver](docs/medidas/reserva-1440.png) |
+| Turnos | 390 × 844 | 50 % | [Ver](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 67 % | [Ver](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 80 % | [Ver](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 82 % | [Ver](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 87% | [Ver](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 |  93% | [Ver](docs/medidas/reserva-1440.png) |
 
 ### Nota crítica sobre la barra inferior
 

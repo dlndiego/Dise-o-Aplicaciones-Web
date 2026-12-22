@@ -121,3 +121,11 @@ Se ha aplicado la función `clamp()` al título de Confirmar reserva para adapta
 Se establece un tamaño mínimo de 1.75rem, un valor flexible de 1.25rem + 2vw y un máximo de 2.75rem.
 
 Esta técnica permite adaptar la jerarquía visual sin introducir nuevos breakpoints y mantiene una coherencia con la escala tipográfica fluida que ya utiliza el proyecto.
+
+### ¿Qué heurística de Nielsen se resiente?
+
+Al cambiar de página, el tema seleccionado no se conserva porque el proyecto utiliza únicamente HTML y CSS, sin un mecanismo de almacenamiento de preferencias.
+
+Esto afecta a la heurística de consistencia y estándares de Nielsen, ya que el usuario espera que su preferencia visual se mantenga durante la navegación por el portal.
+
+Sistema es la opción predeterminada más adecuada porque respeta las preferencias del dispositivo del usuario sin obligarle a seleccionar manualmente un tema en cada página.
