@@ -35,91 +35,116 @@
 
       <section class="aviso" aria-labelledby="titulo-aviso">
         <div>
+
           <form action="incidencias.html">
-            <label>
-              <input type="radio" name="invitados" value="0" checked>
-              Estado de Pista
-            </label>
 
-            <label>
-              <input type="radio" name="invitados" value="1">
-              Iluminacion
-            </label>
+            <fieldset class="campo">
+              <legend>¿Qué tipo de incidencia es?</legend>
 
-            <label>
-              <input type="radio" name="invitados" value="2">
-              acceso
-            </label>
+              <label>
+                <input type="radio" name="tipo" value="pista" required>
+                Estado de Pista
+              </label>
 
-            <label>
-              <input type="radio" name="invitados" value="3">
-              Reserva o pago
-            </label>
+              <label>
+                <input type="radio" name="tipo" value="iluminacion">
+                Iluminación
+              </label>
 
-            <br><br>
-            <!-- te faltaba el id al input-->
+              <label>
+                <input type="radio" name="tipo" value="acceso">
+                Acceso
+              </label>
+
+              <label>
+                <input type="radio" name="tipo" value="reserva">
+                Reserva o pago
+              </label>
+
+              <p class="campo__error">
+                ⚠ Elige el tipo de incidencia.
+              </p>
+            </fieldset>
+
             <label for="pista">Pista Afectada:</label>
-            <input type="text" id="pista" required>
+            <input type="text" id="pista" name="pista" required>
 
             <br><br>
-            <!-- el id delinput estaba mal habías puesto id="date"-->
+
             <label for="fecha">Fecha</label>
             <input type="date" name="fecha" id="fecha" required>
 
             <br><br>
+
             <div class="campo">
-              <!-- el id deltextarea estaba mal habías puesto id="textoError"-->
-              <label for="Descripcion">Descripcion:</label>
-              <textarea name="DescripcionDelError" id="Descripcion"></textarea>
+              <label for="Descripcion">Descripción:</label>
 
-              <br><br>
-              <!-- Tienes que poner un nombre acorde al input, por ejemplo en este caso en vez de normas sería urgencias-->
+              <textarea name="DescripcionDelError" id="Descripcion" required></textarea>
 
-              <div class="urgencia">
-                <label class="cont">
-                  <input type="radio" name="normas">
-                  <span class="baja">
-                    Baja
-                  </span>
-                </label>
-                <label class="cont">
-                  <input type="radio" name="normas">
-                  <span class="media">
-                    Media
-                  </span>
-                </label>
-                <label class="cont">
-                  <input type="radio" name="normas">
-                  <span class="alta">
-                    Alta
-                  </span>
-                </label>
-              </div>
+              <p class="campo__error">
+                ⚠ Describe la incidencia.
+              </p>
+            </div>
 
-              <br><br>
-              <!-- correo lo has escrito en mayúsculas y el id en minúsculas -->
-              <label for="correo">Correo</label>
+            <br><br>
+
+            <div class="urgencia">
+              <label class="cont">
+                <input type="radio" name="urgencia" value="baja">
+                <span class="baja">Baja</span>
+              </label>
+
+              <label class="cont">
+                <input type="radio" name="urgencia" value="media">
+                <span class="media">Media</span>
+              </label>
+
+              <label class="cont">
+                <input type="radio" name="urgencia" value="alta">
+                <span class="alta">Alta</span>
+              </label>
+            </div>
+
+            <br><br>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico (opcional)</label>
+
               <input type="email" name="correo" id="correo">
 
-              <br><br>
+              <p class="campo__error">
+                ⚠ Introduce una dirección de correo válida.
+              </p>
+            </div>
 
+            <br><br>
+
+            <div class="campo">
               <div class="normas">
                 <label class="normas__label">
-                  <input type="checkbox" name="normas" required>
+                  <input type="checkbox" name="privacidad" required>
+
                   <span>
-                    He leído y acepto las
-                    <a href="normas.html">normas de uso</a>.
+                    He leído y acepto la
+                    <a href="privacidad.html">política de privacidad</a>.
                   </span>
                 </label>
               </div>
-              <br><br>
+
+              <p class="campo__error">
+                ⚠ Debes aceptar la política de privacidad.
+              </p>
             </div>
+
+            <br><br>
+
             <input type="submit" class="envio-incidencia" name="envioIncidencia" id="enviar" value="Enviar Incidencia">
-            <button class="boton boton--peligro" type="reset">Borrar</button>
+
+            <button class="boton boton--peligro" type="reset">
+              Borrar
+            </button>
+
           </form>
-        </div>
-
-
 
       </section>
     </article>

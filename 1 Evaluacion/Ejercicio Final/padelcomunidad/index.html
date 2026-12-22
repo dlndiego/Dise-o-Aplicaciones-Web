@@ -29,9 +29,13 @@
   <main id="contenido" class="contenedor">
     <h1>DOMOTIK</h1>
     <form action="reserva.html">
-      <label for="fecha">Fecha de la reserva</label>
       <div class="campo">
+        <label for="fecha">Fecha de la reserva</label>
         <input type="date" id="fecha" name="fecha" required>
+
+        <p class="campo__error">
+          ⚠ Elige una fecha para ver los turnos.
+        </p>
       </div>
       <fieldset>
         <legend>Selecciona una pista</legend>

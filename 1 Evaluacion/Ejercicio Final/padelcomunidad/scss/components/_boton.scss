@@ -39,11 +39,6 @@
       @include foco-visible;
     }
 
-    &:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
     &--bloque {
       inline-size: 100%;
     }
@@ -74,5 +69,12 @@
       background-color: var(--color-borrar-boton);
       color: var(--color-sobre-aviso);
     }
+  }
+
+  .boton:disabled {
+    border: 2px dashed var(--color-borde-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
   }
 }

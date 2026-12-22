@@ -553,10 +553,6 @@
     outline: 3px solid var(--color-foco);
     outline-offset: 2px;
   }
-  .boton:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
   .boton--bloque {
     inline-size: 100%;
   }
@@ -579,6 +575,12 @@
   .boton--peligro:hover {
     background-color: var(--color-borrar-boton);
     color: var(--color-sobre-aviso);
+  }
+  .boton:disabled {
+    border: 2px dashed var(--color-borde-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    cursor: not-allowed;
   }
 }
 @layer components {
@@ -725,6 +727,25 @@
   .alta {
     color: var(--color-error);
     padding-left: 10px;
+  }
+}
+@layer components {
+  .campo {
+    display: grid;
+    gap: var(--espacio-2xs);
+  }
+  .campo__error {
+    display: none;
+    color: var(--color-error);
+    font-size: var(--paso-menos-1);
+    margin: 0;
+  }
+  .campo:has(:where(:user-invalid)) {
+    border-inline-start: 4px solid var(--color-error);
+    padding-inline-start: var(--espacio-2xs);
+  }
+  .campo:has(:where(:user-invalid)) .campo__error {
+    display: block;
   }
 }
 @layer utilities {
