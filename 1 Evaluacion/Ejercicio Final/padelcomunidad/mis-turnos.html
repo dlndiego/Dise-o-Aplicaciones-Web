@@ -54,15 +54,22 @@
             <th scope="col">Fecha</th>
             <th scope="col">Hora</th>
             <th scope="col">Pista</th>
+            <th scope="col">Ocupación</th>
             <th scope="col">Acción</th>
           </tr>
         </thead>
+
 
         <tbody>
           <tr>
             <td>18/11/2026</td>
             <td>09:00</td>
             <td>Central</td>
+            <td>
+              <span class="ocupacion" style="--ocupacion: 75%">
+                3 de 4 plazas
+              </span>
+            </td>
             <td>
               <button class="boton boton--secundario" type="button">
                 Cancelar
@@ -72,14 +79,21 @@
           <tr>
             <td>12/11/2026</td>
             <td>18:00</td>
-            <td>Exterior</td>
+            <td>Norte</td>
             <td>
-              <button class="boton boton--secundario" type="button">
+              <span class="ocupacion" style="--ocupacion: 100%">
+                4 de 4 plazas
+              </span>
+            </td>
+            <td>
+              <button class="boton boton--secundario" type="button" disabled>
                 Cancelar
               </button>
+              <small>Fuera del plazo de cancelación</small>
             </td>
           </tr>
         </tbody>
+
       </table>
     </div>
     <a href="index.html"><input type="button" class="boton" value="RESERVAR MAS"></a>
