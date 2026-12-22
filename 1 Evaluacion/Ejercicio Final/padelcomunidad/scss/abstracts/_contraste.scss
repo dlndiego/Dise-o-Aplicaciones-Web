@@ -14,7 +14,7 @@
 @function canal-lineal($canal) {
   $c: math.div($canal, 255);
 
-  @if $c <= 0.04045 {
+  @if $c <=0.04045 {
     @return math.div($c, 12.92);
   }
 
@@ -26,7 +26,7 @@
   $g: canal-lineal(color.green($color));
   $b: canal-lineal(color.blue($color));
 
-  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+  @return 0.2126 * $r +0.7152 * $g +0.0722 * $b;
 }
 
 @function contraste($a, $b) {

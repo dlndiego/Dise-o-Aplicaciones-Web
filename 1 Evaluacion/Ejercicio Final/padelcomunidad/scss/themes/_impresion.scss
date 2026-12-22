@@ -2,64 +2,63 @@
 
 // Formato del papel
 @page {
-    size: A4;
-    margin: 15mm;
+  size: a4;
+  margin: 15mm;
 }
 
 @layer impresion {
-    @media print {
+  @media print {
+    // Forzar el tema claro y los colores de impresión
+    :root {
+      color-scheme: light;
 
-        // Forzar el tema claro y los colores de impresión
-        :root {
-            color-scheme: light;
-
-            @each $nombre, $valor in $impresion {
-                --color-#{$nombre}: #{$valor};
-            }
-        }
-
-        // Eliminar la rejilla de pantalla
-        .pagina {
-            display: block;
-            min-block-size: auto;
-            padding-block-end: 0;
-        }
-
-        // Ocultar elementos interactivos
-        .salto,
-        .menu,
-        .tema,
-        .pie__enlaces,
-        .boton {
-            display: none;
-        }
-
-        // Eliminar fondos de cabecera y pie
-        .cabecera,
-        .pie {
-            background: none;
-        }
-
-        // Los enlaces heredan el color del texto
-        a {
-            color: inherit;
-        }
-
-        // Mostrar la dirección de los enlaces
-        // Especificidad (0,0,2):
-        // a aporta (0,0,1).
-        // :where() aporta (0,0,0).
-        // ::after aporta (0,0,1).
-        a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after {
-            content: " (" attr(href) ")";
-            overflow-wrap: anywhere;
-        }
-
-        // Evitar que los datos se dividan entre páginas
-        dl,
-        table,
-        .aviso {
-            break-inside: avoid;
-        }
+      @each $nombre, $valor in $impresion {
+        --color-#{$nombre}: #{$valor};
+      }
     }
+
+    // Eliminar la rejilla de pantalla
+    .pagina {
+      display: block;
+      min-block-size: auto;
+      padding-block-end: 0;
+    }
+
+    // Ocultar elementos interactivos
+    .salto,
+    .menu,
+    .tema,
+    .pie__enlaces,
+    .boton {
+      display: none;
+    }
+
+    // Eliminar fondos de cabecera y pie
+    .cabecera,
+    .pie {
+      background: none;
+    }
+
+    // Los enlaces heredan el color del texto
+    a {
+      color: inherit;
+    }
+
+    // Mostrar la dirección de los enlaces
+    // Especificidad (0,0,2):
+    // a aporta (0,0,1).
+    // :where() aporta (0,0,0).
+    // ::after aporta (0,0,1).
+    a:where([href]:not([href^="#"], [href^="mailto:"], .cabecera__marca))::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+
+    // Evitar que los datos se dividan entre páginas
+    dl,
+    table,
+    .aviso {
+      break-inside: avoid;
+    }
+  }
 }

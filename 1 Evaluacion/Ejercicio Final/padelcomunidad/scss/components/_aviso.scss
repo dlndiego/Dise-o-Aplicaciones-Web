@@ -1,4 +1,3 @@
-
 @use "../abstracts" as *;
 
 // Recuadro de aviso
@@ -17,7 +16,6 @@
 $invitados-max: 4;
 
 @layer components {
-
   // Sin invitados, se oculta el aviso de pago.
   .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
     display: none;
@@ -38,4 +36,3 @@ $invitados-max: 4;
     }
   }
 }
-
